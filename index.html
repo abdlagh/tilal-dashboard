@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="nojs"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="لوحة متابعة أعمال الحديد في مشروع بيوت تلال (حي الفرسان): حالة كل فيلا، والمقاول المسند عليه كل بند، والمنفذ والمتبقي والفلل غير المسكّنة.">
+<meta name="theme-color" content="#1F3844">
+<meta property="og:title" content="داشبورد متابعة الأعمال المعدنية - بيوت تلال">
+<meta property="og:description" content="حالة كل فيلا والمقاولين والمتبقي من أعمال الحديد (316 فيلا).">
+<meta property="og:type" content="website">
+<title>داشبورد متابعة الأعمال المعدنية - بيوت تلال (حي الفرسان)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#ECEFEA; --surface:#FFFFFF; --surface2:#F5F7F4; --ink:#1B2A32; --muted:#5A6A72; --line:#D3D9D4;
+  --head:#1F3844; --head-ink:#FFFFFF; --accent:#25526A;
+  --done:#2F7D57; --sup:#D39A12; --pend:#9DB5C2; --un:#C0443A;
+  --shadow:0 1px 0 rgba(20,40,50,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11181C; --surface:#1A252B; --surface2:#162126; --ink:#E5ECEF; --muted:#93A5AE; --line:#2B3A41;
+    --head:#0B1114; --head-ink:#F0F5F7; --accent:#7DB4CC;
+    --done:#4DB583; --sup:#E3B53A; --pend:#4A6878; --un:#E3695E; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11181C; --surface:#1A252B; --surface2:#162126; --ink:#E5ECEF; --muted:#93A5AE; --line:#2B3A41;
+  --head:#0B1114; --head-ink:#F0F5F7; --accent:#7DB4CC;
+  --done:#4DB583; --sup:#E3B53A; --pend:#4A6878; --un:#E3695E; --shadow:none;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.65}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header.top{background:var(--head);color:var(--head-ink);padding:22px 0 20px}
+header.top h1{margin:0;font-size:clamp(20px,3.4vw,30px);font-weight:700;line-height:1.35}
+header.top p{margin:6px 0 0;opacity:.78;font-size:14px;max-width:80ch}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding:9px 0}
+.bar .wrap{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);padding:6px 14px;cursor:pointer}
+.seg button+button{border-inline-start:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.search{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+.search input{font:inherit;width:150px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--ink)}
+.search label{font-size:14px;color:var(--muted)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{padding:22px 0 60px}
+section{margin-top:34px}
+section:first-child{margin-top:0}
+h2{margin:0 0 4px;font-size:20px;font-weight:700}
+.sub{margin:0 0 14px;color:var(--muted);font-size:14px;max-width:90ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 12px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;font-size:13px;color:var(--muted);background:var(--surface2)}
+th:first-child,td:first-child{text-align:start}
+tbody tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums}
+.un-n{color:var(--un);font-weight:600}
+.done-n{color:var(--done);font-weight:600}
+.sup-n{color:var(--sup);font-weight:600}
+
+/* ledger KPIs */
+.ledger{display:grid;grid-template-columns:1.6fr repeat(4,1fr);}
+.ledger>div{padding:16px 18px;border-inline-start:1px solid var(--line)}
+.ledger>div:first-child{border-inline-start:0}
+.lab{font-size:13px;color:var(--muted)}
+.val{font-size:30px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.val small{font-size:14px;font-weight:500;color:var(--muted);margin-inline-start:4px}
+.big{font-size:44px}
+.track{height:12px;border-radius:6px;background:var(--surface2);border:1px solid var(--line);overflow:hidden;display:flex;margin-top:10px}
+.track i{display:block;height:100%}
+.c-done{background:var(--done)}.c-sup{background:var(--sup)}.c-pend{background:var(--pend)}
+.c-un{background:repeating-linear-gradient(135deg,var(--un) 0 4px,transparent 4px 8px)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);padding:10px 16px;border-top:1px solid var(--line)}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;background:var(--k)}
+.mini{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--surface2);border:1px solid var(--line);min-width:160px}
+.mini i{display:block;height:100%}
+
+/* matrix */
+.cell{display:block;min-width:84px;padding:4px 6px;border-radius:6px;font-variant-numeric:tabular-nums;
+  background:color-mix(in srgb,var(--done) calc(var(--p,0)*42%),var(--surface2))}
+.cell.none{background:transparent;color:var(--muted)}
+.cell b{font-weight:700}
+.cell small{color:var(--muted);font-size:12px;margin-inline-start:4px}
+tr.pick{cursor:pointer}
+tr.pick:hover td{background:var(--surface2)}
+tr.sel td:first-child{box-shadow:inset -4px 0 0 var(--accent);font-weight:700}
+
+/* contractor detail */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tabs button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 14px;border-radius:8px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tabs button small{opacity:.8;margin-inline-start:6px}
+.chead{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;padding:16px 18px;border-bottom:1px solid var(--line)}
+.chead h3{margin:0;font-size:22px}
+.chead span{color:var(--muted);font-size:14px}
+.chead b{color:var(--ink);font-size:18px;font-variant-numeric:tabular-nums}
+details{border-top:1px solid var(--line)}
+details>summary{cursor:pointer;padding:11px 18px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"◂";font-size:12px;color:var(--muted);transition:transform .15s}
+details[open]>summary::before{transform:rotate(-90deg)}
+details>summary .t{font-weight:600;min-width:90px}
+details>summary .m{font-size:13px;color:var(--muted)}
+.dbody{padding:2px 18px 16px}
+.blk{margin-top:10px}
+.blk h4{margin:0 0 5px;font-size:13px;font-weight:600;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{display:inline-block;min-width:38px;text-align:center;padding:2px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface2);font-size:13px;font-variant-numeric:tabular-nums}
+.chip.s{background:color-mix(in srgb,var(--sup) 28%,var(--surface));border-color:var(--sup)}
+.chip.d{background:color-mix(in srgb,var(--done) 22%,var(--surface));border-color:var(--done)}
+.chip.u{background:color-mix(in srgb,var(--un) 14%,var(--surface));border-color:var(--un)}
+.sub2{margin:14px 0 4px;font-size:13px;font-weight:600}
+.copy{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:2px 10px;border-radius:6px;cursor:pointer;margin-inline-start:auto}
+
+/* lookup */
+.look{padding:16px 18px}
+.look .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:12px}
+.look .it{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface2)}
+.look .it b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.look .it.no{border-color:var(--un)}
+.st{display:inline-block;margin-top:2px;font-size:13px;padding:0 8px;border-radius:5px}
+.st.d{background:var(--done);color:#fff}.st.s{background:var(--sup);color:#1b1b1b}.st.p{background:var(--pend);color:#10202a}.st.u{background:var(--un);color:#fff}
+.empty{padding:18px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:30px;padding:12px 16px;border:1px dashed var(--line);border-radius:8px}
+.note b{color:var(--ink)}
+@media (max-width:860px){
+  .ledger{grid-template-columns:1fr 1fr}
+  .ledger>div:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}
+  .ledger>div:nth-child(3),.ledger>div:nth-child(5){border-inline-start:1px solid var(--line)}
+  .ledger>div:nth-child(2),.ledger>div:nth-child(4){border-inline-start:0}
+  .ledger>div{border-bottom:1px solid var(--line)}
+  .search{margin-inline-start:0;width:100%}
+  .search input{flex:1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:8px 16px 2px;max-width:1240px;margin:0 auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:3px 12px;white-space:nowrap}
+.nav a:hover{border-color:var(--accent)}
+.tools{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.tools select,.tools input{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--ink);max-width:100%}
+.btn{font:inherit;font-size:14px;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:6px 14px;border-radius:8px;cursor:pointer}
+.btn.alt{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.cnt{color:var(--muted);font-size:13px;margin-inline-start:auto}
+#allT th,#allT td{padding:6px 9px;font-size:13px}
+#allT td:first-child,#allT th:first-child{position:sticky;inset-inline-start:0;background:var(--surface);z-index:1;font-weight:700;border-inline-end:1px solid var(--line)}
+#allT th:first-child{background:var(--surface2)}
+.sc{display:inline-block;min-width:20px;font-weight:700}
+.sc.d{color:var(--done)}.sc.s{color:var(--sup)}.sc.p{color:var(--muted)}.sc.u{color:var(--un)}
+.msg{font-size:13px;color:var(--muted);padding:6px 16px}
+@media (max-width:700px){
+  html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px)}
+  .bar .wrap{gap:6px 10px;flex-wrap:nowrap}.seg button{padding:5px 8px;font-size:12.5px}.search{margin-inline-start:0;flex:1;min-width:0}.search label{display:none}.search input{width:100%;min-width:0}
+  header.top h1{font-size:19px}.val{font-size:24px}.big{font-size:36px}
+  .chead h3{font-size:19px}th,td{padding:7px 8px}
+}
+.nojs-note,#staticAll{display:none}
+.nojs .nojs-note,.nojs #staticAll{display:block}
+.nojs .seg,.nojs .search,.nojs .tools,.nojs #ctabs,.nojs .copy,.nojs #s-look,.nojs #cdetail,.nojs #bCsv,.nojs #bXlsx{display:none!important}
+#staticAll{margin-top:16px}
+#staticAll>details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+#staticAll>details>summary{font-weight:700;font-size:17px;padding:12px 16px}
+
+#navUpd,#s-upd,#bCsv,#bXlsx,#bPub{display:none!important}
+@media (max-width:600px){
+ .scroll{overflow-x:visible!important}
+ table,thead,tbody,tr,td{display:block;width:100%!important}
+ thead{display:none!important}
+ tr{border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:6px 12px;background:var(--surface)}
+ td{display:flex!important;justify-content:space-between;align-items:center;gap:10px;padding:6px 0!important;text-align:end!important;white-space:normal!important;border:0!important;border-bottom:1px solid var(--line)!important;font-size:14px!important}
+ td:last-child{border-bottom:0!important}
+ td::before{content:attr(data-l);color:var(--muted);font-size:12px;text-align:start;flex:0 0 auto}
+ td:first-child{font-weight:700;font-size:15px!important}
+ td:has(.none){display:none!important}
+ .cell{min-width:0!important;padding:3px 8px!important}
+ .mini{min-width:90px!important;flex:1}
+ .wrap{padding-left:12px!important;padding-right:12px!important}
+}
+@media (max-width:600px){#ledger tr,#fx tr,#all tr{display:grid!important;grid-template-columns:1fr 1fr;column-gap:12px}
+ #ledger td{flex-direction:column;align-items:flex-start;text-align:start!important;font-size:13px!important}
+ #ledger td:first-child{grid-column:1/-1;flex-direction:row;font-size:15px!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>داشبورد متابعة الأعمال المعدنية | بيوت تلال - حي الفرسان</h1>
+    <p><span id="updAt">آخر تحديث للبيانات: 21 أكتوبر 2026.</span> مصدر البيانات: شيت «متابعة التنفيذ» (316 فيلا × 7 بنود). لكل مقاول: المسكّن عليه، المنفذ، المتبقي، ولكل بند: الفلل التي لم يتم تسكينها بعد.</p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="تصفية المرحلة" id="phaseSeg">
+      <button type="button" data-ph="all" aria-pressed="true">كل المراحل</button>
+      <button type="button" data-ph="1" aria-pressed="false">المرحلة الأولى</button>
+      <button type="button" data-ph="2" aria-pressed="false">المرحلة الثانية</button>
+    </div>
+    <div class="search">
+      <label for="vin">بحث برقم فيلا</label>
+      <input id="vin" type="number" min="1" max="316" inputmode="numeric" placeholder="مثال: 120">
+    </div>
+  </div>
+  <nav class="nav" aria-label="التنقل بين الأقسام">
+    <a href="#s-kpi">الصورة العامة</a><a href="#s-items">البنود</a><a href="#s-con">المقاولون</a><a href="#s-un">غير المسكّنة</a><a href="#s-blk">البلوكات</a><a href="#s-look">بحث فيلا</a><a href="#s-all">كل البيانات</a><a href="#s-upd" id="navUpd" hidden="">تحديث البيانات</a>
+  </nav>
+</div>
+
+<div class="wrap nojs-note"><div class="note" style="margin-top:14px"><b>نسخة للقراءة:</b> البحث والفلاتر وتبديل المقاول مش شغالين في المعاينة دي، لكن كل المقاولين وكل الفلل معروضين بالكامل تحت. للتفاعل الكامل افتح الملف في Safari أو Chrome.</div></div>
+<main class="wrap">
+
+  <section id="s-kpi">
+    <h2>الصورة العامة</h2>
+    <p class="sub">إجمالي خانات العمل = عدد الفلل × 7 بنود. الخانة «مسكّنة» لما يكون ليها مقاول، و«منفذة» لما تتسجل ✓.</p>
+    <div class="panel">
+      <div class="ledger" id="ledger"></div>
+      <div class="legend" id="legendMain"></div>
+    </div>
+  </section>
+
+  <section id="s-items">
+    <h2>حالة كل بند</h2>
+    <p class="sub">الشريط بيقسم كل الفلل لأربع حالات: منفذ، تم توريده ولم يُركّب، مسكّن ولم يبدأ، وغير مسكّن لأي مقاول.</p>
+    <div class="panel scroll"><table id="itemsT"></table></div>
+  </section>
+
+  <section id="s-con">
+    <h2>المقاولون: عمل إيه ولسه عليه إيه</h2>
+    <p class="sub">كل خلية في الجدول = المنفذ / المسكّن. دوس على اسم مقاول عشان تشوف تفاصيله وأرقام الفلل المتبقية والمنفذة لكل بند.</p>
+    <div class="panel scroll" style="margin-bottom:16px"><table id="matrix"></table></div>
+    <div class="tabs" id="ctabs" role="group" aria-label="اختيار المقاول"></div>
+    <div class="panel" id="cdetail"></div>
+    <div id="staticAll"></div>
+  </section>
+
+  <section id="s-un">
+    <h2>الفلل غير المسكّنة لكل بند</h2>
+    <p class="sub">فلل مفيهاش مقاول مسجّل في خانة البند. الأرقام مجمّعة حسب البلوك.</p>
+    <div class="panel" id="unalloc"></div>
+  </section>
+
+  <section id="s-blk">
+    <h2>التقدم حسب البلوك</h2>
+    <p class="sub">كل خلية = فلل منفذة / إجمالي فلل البلوك. اللون الأغمق يعني نسبة تنفيذ أعلى.</p>
+    <div class="panel scroll"><table id="blocks"></table></div>
+  </section>
+
+  <section id="s-look">
+    <h2>حالة فيلا بعينها</h2>
+    <p class="sub">اكتب رقم الفيلا في خانة البحث أعلى الصفحة.</p>
+    <div class="panel look" id="lookup"><span class="empty" style="padding:0">اكتب رقم فيلا من 1 إلى 316.</span></div>
+  </section>
+
+  <section id="s-all">
+    <h2>كل بيانات الفلل</h2>
+    <p class="sub">جدول كامل لكل الفلل (316 فيلا) بكل بنودها السبعة: المقاول والحالة. استخدم الفلاتر أو حمّل البيانات.</p>
+    <div class="panel">
+      <div class="tools">
+        <select id="fC" aria-label="المقاول"></select>
+        <select id="fB" aria-label="البلوك"></select>
+        <select id="fS" aria-label="الحالة">
+          <option value="all">كل الحالات</option><option value="un">فيها بند غير مسكّن</option><option value="rem">فيها بند متبقي للتنفيذ</option><option value="done">مكتملة بالكامل</option>
+        </select>
+        <span class="cnt" id="allCnt"></span>
+      </div>
+      <div class="tools">
+        <button type="button" class="btn alt" id="bCopy">نسخ الجدول (للصق في إكسل)</button>
+        <button type="button" class="btn" id="bCsv" hidden="">تنزيل CSV</button>
+        <button type="button" class="btn" id="bXlsx" hidden="">تنزيل ملف Excel كامل</button>
+      </div>
+      <div class="msg" id="allMsg"></div>
+      <div class="scroll" style="max-height:70vh;overflow:auto"><table id="allT"></table></div>
+      <div class="legend"><span style="--k:var(--done)">✓ تم التركيب</span><span style="--k:var(--sup)">◐ تم التوريد</span><span style="--k:var(--pend)">○ لم يبدأ</span><span style="--k:var(--un)">✕ غير مسكّن</span></div>
+    </div>
+  </section>
+
+  <section id="s-upd" hidden="">
+    <h2>تحديث البيانات من ملف Excel</h2>
+    <p class="sub">ارفع ملف الحديد المعدّل (بنفس هيكل الملف الحالي، شيت «متابعة التنفيذ»)، وراجع الملخص، وبعدها اضغط «نشر التحديث» ليتحدث الداشبورد لكل من معه اللينك. هذا القسم يظهر لصاحب الصفحة فقط.</p>
+    <div class="panel">
+      <div class="tools"><input type="file" id="fx" accept=".xlsx" aria-label="ملف Excel"><button class="btn" type="button" id="bPub" hidden="">نشر التحديث</button><button class="btn alt" type="button" id="bCancel" hidden="">إلغاء</button></div>
+      <div class="msg" id="updMsg"></div>
+      <div class="scroll" id="updSum"></div>
+    </div>
+  </section>
+
+  <div class="note">
+    <b>طريقة الحساب:</b> ✓ = تم التركيب. «توريد» = تم توريد البند ولم يُركّب بعد، وبيتحسب ضمن المتبقي. الخانة الفاضية بمقاول = لم يبدأ. كل مسمى بيتحسب كمقاول مستقل (مثلًا «سمارتك» و«سمارتك2» مقاولان منفصلان). الأرقام تمثل بيانات الملف وقت إعداد الداشبورد.
+  </div>
+</main>
+
+<script id="dataJson" type="application/json">{"meta":{"updated":"14 نوفمبر 2026","src":"حديد 69.xlsx"},"rows":[[2,1,"2",1,["العبود2","العبود2","الرابحة","الرابحة","ابداع الجوده","العبود","العبود"],["d","d","d","d","","d","d"]],[2,1,"1",2,["العبود2","العبود2","الرابحة","الرابحة","ابداع الجوده","العبود","العبود"],["","","d","d","","d","d"]],[2,1,"1",3,["العبود2","العبود2","الرابحة","الرابحة","سمارتك","العبود","العبود"],["d","d","d","d","d","d","d"]],[2,1,"2",4,["العبود2","العبود2","الرابحة","الرابحة","سمارتك","العبود","العبود"],["d","d","d","d","d","d","d"]],[2,1,"2",5,["العبود2","العبود2","الرابحة","الرابحة","ابداع الجوده","العبود","العبود"],["d","d","d","d","","d","d"]],[2,1,"2",6,["العبود2","العبود2","الرابحة","الرابحة","ابداع الجوده","العبود","العبود"],["d","d","d","d","","d","d"]],[2,1,"1",7,["العبود2","العبود2","الرابحة","الرابحة","ابداع الجوده","العبود","العبود"],["d","d","d","d","","d","d"]],[2,1,"1",8,["العبود2","العبود2","الرابحة","الرابحة","ابداع الجوده","العبود","العبود"],["d","d","d","d","","d","d"]],[2,1,"2",9,["العبود2","العبود2","الرابحة","الرابحة","وائل","العبود","العبود"],["d","d","d","d","d","d","d"]],[2,1,"2",10,["العبود2","العبود2","الرابحة","الرابحة","ابداع الجوده","العبود","العبود"],["d","d","d","d","","d","d"]],[2,2,"2",11,["العبود2","العبود2","العبود","العبود","وائل","سمارتك","العبود"],["d","d","d","d","s","d","d"]],[2,2,"1",12,["العبود2","العبود2","العبود","العبود","وائل","سمارتك","العبود"],["d","d","d","d","s","d","d"]],[2,2,"2",13,["العبود2","العبود2","العبود","العبود","وائل","سمارتك","العبود"],["d","d","d","d","s","d","d"]],[2,2,"2",14,["العبود2","العبود2","العبود","العبود","وائل","سمارتك","العبود"],["d","d","d","d","s","d","d"]],[2,2,"1",15,["العبود2","العبود2","العبود","العبود","وائل","سمارتك","العبود"],["","","d","d","s","d","d"]],[2,2,"2",16,["العبود2","العبود2","العبود","العبود","وائل","سمارتك","العبود"],["","","d","d","s","d","d"]],[2,2,"2",17,["العبود2","العبود2","العبود","العبود","وائل","سمارتك","العبود"],["","","d","d","s","d","d"]],[2,2,"1",18,["العبود2","العبود2","العبود","العبود","وائل","سمارتك","العبود"],["","","d","d","s","d","d"]],[2,2,"2",19,["العبود2","العبود2","سمارتك","سمارتك","وائل","سمارتك","العبود"],["","","d","d","s","d","d"]],[2,2,"2",20,["العبود2","العبود2","سمارتك","سمارتك","وائل","سمارتك","وائل"],["","","d","d","s","d","d"]],[2,2,"1",21,["العبود2","العبود2","سمارتك","سمارتك","وائل","سمارتك","وائل"],["","","d","d","s","d","d"]],[2,2,"2",22,["العبود2","العبود2","سمارتك","سمارتك","وائل","سمارتك","وائل"],["d","d","d","d","s","d","d"]],[2,2,"2",23,["العبود2","العبود2","سمارتك","سمارتك","وائل","سمارتك","وائل"],["","","d","d","s","d","d"]],[1,3,"1",24,["العبود","العبود","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1",25,["واجد","واجد","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"2A",26,["العبود","العبود","العبود","العبود","العبود","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"2A",27,["العبود","العبود","العبود","العبود","العبود","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",28,["واجد","واجد","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",29,["العبود","العبود","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",30,["واجد","واجد","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",31,["واجد","واجد","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"2A",32,["واجد","واجد","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"2A",33,["العبود","العبود","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",34,["العبود","العبود","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",35,["العبود","العبود","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",36,["العبود","العبود","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",37,["العبود","العبود","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"2A",38,["العبود","العبود","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"2A",39,["واجد","واجد","العبود","العبود","الرابحة","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",40,["سمارتك","سمارتك","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",41,["سمارتك","سمارتك","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",42,["العبود","العبود","وائل","وائل","العبود","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",43,["سمارتك","سمارتك","وائل","وائل","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"2A",44,["العبود","العبود","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"2A",45,["العبود","العبود","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",46,["العبود","العبود","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",47,["سمارتك","سمارتك","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",48,["سمارتك","سمارتك","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",49,["سمارتك","سمارتك","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"2A",50,["العبود","العبود","العبود","العبود","الرابحة","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"2A",51,["العبود","العبود","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",52,["العبود","العبود","العبود","العبود","العبود","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1",53,["العبود","العبود","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1",54,["العبود","العبود","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1",55,["سمارتك","سمارتك","العبود","العبود","العبود","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"2",56,["واجد","واجد","العبود","العبود","العبود","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"2A",57,["واجد","واجد","العبود","العبود","العبود","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",58,["واجد","واجد","العبود","العبود","العبود","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",59,["العبود","العبود","العبود","العبود","العبود","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",60,["العبود","العبود","وائل","وائل","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",61,["واجد","واجد","وائل","وائل","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"2A",62,["واجد","واجد","وائل","وائل","واجد","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"2A",63,["العبود","العبود","وائل","وائل","واجد","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",64,["العبود","العبود","وائل","وائل","واجد","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",65,["العبود","العبود","وائل","وائل","واجد","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",66,["العبود","العبود","وائل","وائل","واجد","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",67,["العبود","العبود","وائل","وائل","واجد","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"2A",68,["العبود","العبود","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"2A",69,["العبود","العبود","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",70,["العبود","العبود","وائل","وائل","العبود","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",71,["العبود","العبود","وائل","وائل","العبود","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",72,["العبود","العبود","وائل","وائل","العبود","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",73,["العبود","العبود","وائل","وائل","العبود","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"2A",74,["العبود2","العبود2","وائل","وائل","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"2A",75,["العبود2","العبود2","وائل","وائل","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",76,["واجد","واجد","وائل","وائل","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",77,["واجد","واجد","وائل","وائل","العبود","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",78,["واجد","واجد","العبود","العبود","العبود","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1A",79,["واجد","واجد","العبود","العبود","العبود","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"2A",80,["واجد","واجد","وائل","وائل","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"2A",81,["واجد","واجد","وائل","وائل","العبود","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1",82,["واجد","واجد","العبود","العبود","العبود","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,3,"1",83,["العبود2","العبود2","العبود","العبود","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,4,"2",84,["الرابحة","الرابحة","واجد","واجد","العبود","وائل","واجد"],["d","d","d","d","d","d","d"]],[1,4,"2",85,["الرابحة","الرابحة","واجد","واجد","العبود","وائل","واجد"],["d","d","d","d","d","d","d"]],[1,4,"1",86,["الرابحة","الرابحة","واجد","واجد","العبود","وائل","واجد"],["d","d","d","d","d","d","d"]],[1,4,"1A",87,["الرابحة","الرابحة","العبود","العبود","العبود","وائل","واجد"],["d","d","d","d","d","d","d"]],[1,4,"1A",88,["الرابحة","الرابحة","العبود","العبود","العبود","وائل","واجد"],["d","d","d","d","d","d","d"]],[1,4,"1A",89,["الرابحة","الرابحة","العبود","العبود","العبود","وائل","واجد"],["d","d","d","d","d","d","d"]],[1,4,"2",90,["الرابحة","الرابحة","العبود","العبود","العبود","وائل","واجد"],["d","d","d","d","d","d","d"]],[1,4,"2",91,["الرابحة","الرابحة","العبود","العبود","العبود","وائل","واجد"],["d","d","d","d","d","d","d"]],[1,4,"1",92,["الرابحة","الرابحة","واجد","واجد","العبود","وائل","واجد"],["d","d","d","d","d","d","d"]],[1,4,"1",93,["الرابحة","الرابحة","واجد","واجد","العبود","وائل","واجد"],["d","d","d","d","d","d","d"]],[1,4,"2A",94,["العبود2","العبود2","الرابحة","الرابحة","العبود","وائل","واجد"],["d","d","d","d","d","d","d"]],[1,4,"2A",95,["العبود2","العبود2","واجد","واجد","العبود","وائل","واجد"],["d","d","d","d","d","d","d"]],[1,4,"1A",96,["العبود","العبود","واجد","واجد","العبود","وائل","واجد"],["d","d","d","d","d","d","d"]],[1,4,"1A",97,["العبود","العبود","واجد","واجد","العبود","وائل","واجد"],["d","d","d","d","d","d","d"]],[1,4,"1A",98,["العبود","العبود","واجد","واجد","العبود","وائل","واجد"],["d","d","d","d","d","d","d"]],[1,4,"1",99,["العبود","العبود","واجد","واجد","العبود","وائل","واجد"],["d","d","d","d","d","d","d"]],[1,4,"2A",100,["العبود","العبود","واجد","واجد","العبود","وائل","واجد"],["d","d","d","d","d","d","d"]],[1,4,"2",101,["العبود","العبود","العبود","العبود","العبود","العبود","واجد"],["d","d","d","d","d","d","d"]],[1,4,"2",102,["العبود","العبود","العبود","العبود","العبود","العبود","العبود"],["d","d","d","d","d","d","d"]],[1,4,"2",103,["سمارتك","سمارتك","وائل","وائل","سمارتك","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,4,"2",104,["سمارتك","سمارتك","وائل","وائل","سمارتك","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,4,"1A",105,["سمارتك","سمارتك","وائل","وائل","سمارتك","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,4,"1A",106,["سمارتك","سمارتك","وائل","وائل","سمارتك","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,4,"1A",107,["سمارتك","سمارتك","وائل","وائل","سمارتك","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,4,"1A",108,["سمارتك","سمارتك","وائل","وائل","سمارتك","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,4,"2",109,["سمارتك","سمارتك","وائل","وائل","سمارتك","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,4,"2",110,["سمارتك","سمارتك","وائل","وائل","سمارتك","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,4,"1",111,["سمارتك","سمارتك","وائل","وائل","سمارتك","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,4,"1",112,["سمارتك","سمارتك","وائل","وائل","سمارتك","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,4,"2A",113,["سمارتك","سمارتك","وائل","وائل","سمارتك","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,4,"2A",114,["سمارتك","سمارتك","وائل","وائل","سمارتك","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,4,"1A",115,["سمارتك","سمارتك","وائل","وائل","سمارتك","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,4,"1A",116,["سمارتك","سمارتك","وائل","وائل","سمارتك","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,4,"1",117,["سمارتك","سمارتك","وائل","وائل","سمارتك","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,4,"1",118,["سمارتك","سمارتك","وائل","وائل","سمارتك","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,4,"2",119,["سمارتك","سمارتك","وائل","وائل","وائل","وائل","وائل"],["d","d","d","d","d","d","d"]],[1,4,"2",120,["سمارتك","سمارتك","سمارتك","سمارتك","سمارتك","سمارتك","سمارتك"],["d","d","d","d","d","d","d"]],[1,5,"1",121,["العبود","العبود","واجد","واجد","الرابحة","واجد","واجد"],["d","d","d","d","d","d","d"]],[1,5,"2",122,["العبود","العبود","واجد","واجد","العبود","واجد","واجد"],["d","d","d","d","d","d","d"]],[1,5,"2",123,["واجد","واجد","واجد","واجد","الرابحة","واجد","واجد"],["d","d","d","d","d","d","d"]],[1,5,"1",124,["العبود","العبود","واجد","واجد","الرابحة","واجد","وائل"],["d","d","d","d","d","d","d"]],[1,5,"1",125,["العبود","العبود","واجد","واجد","الرابحة","واجد","وائل"],["d","d","d","d","d","d","d"]],[1,5,"1",126,["العبود","العبود","واجد","واجد","الرابحة","واجد","وائل"],["d","d","d","d","d","d","d"]],[1,5,"1",127,["العبود","العبود","واجد","واجد","الرابحة","واجد","وائل"],["d","d","d","d","d","d","d"]],[1,5,"2",128,["العبود","العبود","واجد","واجد","العبود","واجد","وائل"],["d","d","d","d","d","d","d"]],[1,5,"2",129,["العبود","العبود","واجد","واجد","الرابحة","واجد","وائل"],["d","d","d","d","d","d","d"]],[1,5,"1A",130,["العبود","العبود","واجد","واجد","واجد","واجد","واجد"],["d","d","d","d","d","d","d"]],[1,5,"1A",131,["العبود","العبود","العبود","العبود","العبود","واجد","وائل"],["d","d","d","d","d","d","d"]],[1,5,"1A",132,["العبود","العبود","واجد","واجد","واجد","واجد","وائل"],["d","d","d","d","d","d","d"]],[1,5,"1A",133,["العبود","العبود","واجد","واجد","الرابحة","واجد","وائل"],["d","d","d","d","d","d","d"]],[1,5,"2A",134,["العبود","العبود","واجد","واجد","العبود","واجد","العبود"],["d","d","d","d","d","d","d"]],[1,5,"2A",135,["العبود","العبود","واجد","واجد","العبود","واجد","العبود"],["d","d","d","d","d","d","d"]],[1,5,"1",136,["العبود","العبود","واجد","واجد","الرابحة","العبود","العبود"],["d","d","d","d","d","d","d"]],[1,5,"1",137,["العبود","العبود","العبود","العبود","الرابحة","العبود","العبود"],["d","d","d","d","d","d","d"]],[1,5,"1",138,["العبود","العبود","العبود","العبود","واجد","العبود","العبود"],["d","d","d","d","d","d","d"]],[1,5,"2",139,["العبود","العبود","العبود","العبود","وائل","العبود","العبود"],["d","d","d","d","d","d","d"]],[1,5,"2",140,["العبود","العبود","العبود","العبود","وائل","العبود","العبود"],["d","d","d","d","d","d","d"]],[1,5,"1A",141,["العبود","العبود","العبود","العبود","واجد","العبود","العبود"],["d","d","d","d","d","d","d"]],[1,5,"1",142,["العبود","العبود","العبود","العبود","وائل","العبود","العبود"],["d","d","d","d","d","d","d"]],[1,5,"1",143,["العبود","العبود","واجد","واجد","وائل","العبود","واجد"],["d","d","d","d","d","d","d"]],[1,5,"1A",144,["العبود","العبود","واجد","واجد","وائل","العبود","العبود"],["d","d","d","d","d","d","d"]],[1,5,"2",145,["العبود","العبود","العبود","العبود","وائل","العبود","العبود"],["d","d","d","d","d","d","d"]],[1,5,"2",146,["العبود","العبود","العبود","العبود","وائل","العبود","العبود"],["d","d","d","d","d","d","d"]],[1,5,"1",147,["العبود","العبود","العبود","العبود","وائل","العبود","العبود"],["d","d","d","d","d","d","d"]],[1,5,"1A",148,["العبود","العبود","العبود","العبود","العبود","العبود","العبود"],["d","d","d","d","d","d","d"]],[1,5,"1",149,["العبود","العبود","العبود","العبود","وائل","العبود","العبود"],["d","d","d","d","d","d","d"]],[1,5,"1",150,["العبود","العبود","العبود","العبود","وائل","العبود","العبود"],["d","d","d","d","d","d","d"]],[1,5,"2A",151,["العبود","العبود","العبود","العبود","وائل","العبود","وائل"],["d","d","d","d","d","d","d"]],[1,5,"2A",152,["العبود","العبود","العبود","العبود","وائل","العبود","وائل"],["d","d","d","d","d","d","d"]],[1,5,"1",153,["العبود","العبود","العبود","العبود","وائل","العبود","وائل"],["d","d","d","d","d","d","d"]],[1,5,"1",154,["العبود","العبود","العبود","العبود","وائل","العبود","وائل"],["d","d","d","d","d","d","d"]],[2,6,"2",155,["ابداع الجوده","ابداع الجوده","العبود2","العبود2","العبود2","العبود2","العبود2"],["","","","","","",""]],[2,6,"2",156,["ابداع الجوده","ابداع الجوده","العبود2","العبود2","العبود2","العبود2","العبود2"],["","","","","","",""]],[2,6,"1",157,["ابداع الجوده","ابداع الجوده","العبود2","العبود2","العبود2","العبود2","العبود2"],["","","","","","",""]],[2,6,"1",158,["ابداع الجوده","ابداع الجوده","العبود2","العبود2","العبود2","العبود2","العبود2"],["","","","","","",""]],[2,6,"2",159,["ابداع الجوده","ابداع الجوده","العبود2","العبود2","العبود2","العبود2","العبود2"],["","","","","","",""]],[2,6,"2",160,["ابداع الجوده","ابداع الجوده","العبود2","العبود2","العبود2","العبود2","الرابحة"],["","","","","","","d"]],[2,6,"1",161,["ابداع الجوده","ابداع الجوده","العبود2","العبود2","العبود2","العبود2","الرابحة"],["","","","","","","d"]],[2,6,"1",162,["ابداع الجوده","ابداع الجوده","العبود2","العبود2","العبود2","العبود2","الرابحة"],["","","","","","","d"]],[2,6,"2",163,["ابداع الجوده","ابداع الجوده","العبود2","العبود2","العبود2","العبود2","الرابحة"],["","","","","","","d"]],[2,6,"2",164,["ابداع الجوده","ابداع الجوده","العبود2","العبود2","العبود2","العبود2","الرابحة"],["","","","","","","d"]],[2,6,"2",165,["ابداع الجوده","ابداع الجوده","العبود2","العبود2","العبود2","العبود2","واجد"],["","","","","","","d"]],[2,6,"2",166,["ابداع الجوده","ابداع الجوده","العبود2","العبود2","العبود2","العبود2","واجد"],["","","","","","","d"]],[2,6,"1",167,["ابداع الجوده","ابداع الجوده","العبود2","العبود2","العبود2","العبود2","واجد"],["","","","","","","d"]],[2,6,"1",168,["ابداع الجوده","ابداع الجوده","العبود2","العبود2","العبود2","العبود2","واجد"],["","","","","","","d"]],[2,6,"2",169,["ابداع الجوده","ابداع الجوده","العبود2","العبود2","العبود2","العبود2","واجد"],["","","","","","","d"]],[2,6,"2",170,["ابداع الجوده","ابداع الجوده","العبود2","العبود2","العبود2","العبود2","واجد"],["","","","","","","d"]],[2,6,"1",171,["ابداع الجوده","ابداع الجوده","العبود2","العبود2","العبود2","العبود2","واجد"],["","","","","","","d"]],[2,6,"1",172,["ابداع الجوده","ابداع الجوده","العبود2","العبود2","العبود2","العبود2","واجد"],["","","","","","","d"]],[2,6,"2",173,["ابداع الجوده","ابداع الجوده","العبود2","العبود2","العبود2","العبود2","واجد"],["","","","","","","d"]],[2,7,"1",174,["العبود2","العبود2","وائل","وائل","واجد","وائل","الرابحة"],["","","d","d","","d","d"]],[2,7,"1",175,["العبود2","العبود2","وائل","وائل","واجد","وائل","الرابحة"],["","","d","d","","d","d"]],[2,7,"2",176,["العبود2","العبود2","وائل","وائل","واجد","وائل","الرابحة"],["","","d","d","","d","d"]],[2,7,"2",177,["العبود2","العبود2","وائل","وائل","واجد","وائل","وائل"],["","","d","d","","d","d"]],[2,7,"1",178,["العبود2","العبود2","وائل","وائل","واجد","وائل","وائل"],["","","d","d","","d","d"]],[2,7,"1",179,["العبود2","العبود2","وائل","وائل","واجد","وائل","وائل"],["","","d","d","","d","d"]],[2,7,"2",180,["العبود2","العبود2","وائل","وائل","واجد","وائل","العبود2"],["","","d","d","","d",""]],[2,7,"2",181,["العبود2","العبود2","وائل","وائل","واجد","وائل","الرابحة"],["","","d","d","","d","d"]],[2,7,"1",182,["العبود2","العبود2","وائل","وائل","واجد","وائل","الرابحة"],["","","d","d","","d","d"]],[2,7,"1",183,["ابداع الجوده","ابداع الجوده","وائل","وائل","وائل","وائل","الرابحة"],["","","d","d","d","d","d"]],[2,7,"1",184,["ابداع الجوده","ابداع الجوده","وائل","وائل","وائل","وائل","الرابحة"],["","","d","d","d","d","d"]],[2,7,"2",185,["ابداع الجوده","ابداع الجوده","وائل","وائل","وائل","وائل","الرابحة"],["","","d","d","d","d","d"]],[2,7,"2",186,["ابداع الجوده","ابداع الجوده","وائل","وائل","وائل","وائل","الرابحة"],["","","d","d","d","d","d"]],[2,7,"1",187,["ابداع الجوده","ابداع الجوده","وائل","وائل","وائل","وائل","الرابحة"],["","","d","d","d","d","d"]],[2,7,"1",188,["ابداع الجوده","ابداع الجوده","وائل","وائل","وائل","وائل","الرابحة"],["","","d","d","d","d","d"]],[2,7,"2",189,["ابداع الجوده","ابداع الجوده","وائل","وائل","وائل","وائل","الرابحة"],["","","d","d","d","d","d"]],[2,7,"2",190,["ابداع الجوده","ابداع الجوده","وائل","وائل","وائل","وائل","الرابحة"],["","","d","d","d","d","d"]],[2,7,"1",191,["ابداع الجوده","ابداع الجوده","وائل","وائل","وائل","وائل","الرابحة"],["","","d","d","d","d","d"]],[2,7,"2",192,["ابداع الجوده","ابداع الجوده","وائل","وائل","وائل","وائل","الرابحة"],["","","d","d","d","d","d"]],[2,8,"2",193,["وائل","وائل","ابداع الجوده","ابداع الجوده","سمارتك2","ابداع الجوده","العبود2"],["","","","","","",""]],[2,8,"2",194,["وائل","وائل","ابداع الجوده","ابداع الجوده","سمارتك2","ابداع الجوده","العبود2"],["","","","","","",""]],[2,8,"1",195,["وائل","وائل","ابداع الجوده","ابداع الجوده","سمارتك2","ابداع الجوده","العبود2"],["","","","","","",""]],[2,8,"2",196,["وائل","وائل","وائل","وائل","واجد","وائل","واجد"],["d","d","d","d","","d","d"]],[2,8,"2",197,["وائل","وائل","وائل","وائل","واجد","وائل","واجد"],["","","d","d","","d","d"]],[2,8,"2",198,["وائل","وائل","وائل","وائل","واجد","وائل","واجد"],["","","d","d","","d","d"]],[2,8,"1",199,["وائل","وائل","وائل","وائل","واجد","وائل","واجد"],["","","d","d","","d","d"]],[2,9,"2",200,["واجد","واجد","سمارتك","سمارتك","واجد","الرابحة","العبود"],["","","d","d","d","d","d"]],[2,9,"2",201,["واجد","واجد","سمارتك","سمارتك","واجد","الرابحة","العبود"],["","","d","d","d","d","d"]],[2,9,"1",202,["واجد","واجد","سمارتك","سمارتك","واجد","الرابحة","العبود"],["","","d","d","d","d","d"]],[2,9,"1",203,["واجد","واجد","سمارتك","سمارتك","واجد","الرابحة","الرابحة"],["","","d","d","d","d","d"]],[2,9,"1",204,["واجد","واجد","سمارتك","سمارتك","واجد","الرابحة","الرابحة"],["","","d","d","d","d","d"]],[2,9,"1",205,["واجد","واجد","سمارتك","سمارتك","الرابحة2","الرابحة","الرابحة"],["","","d","d","d","d","d"]],[2,9,"1",206,["واجد","واجد","سمارتك","سمارتك","الرابحة2","الرابحة","الرابحة"],["","","d","d","d","d","d"]],[2,9,"2",207,["واجد","واجد","سمارتك","سمارتك","الرابحة2","الرابحة","الرابحة"],["","","d","d","d","d","d"]],[2,9,"2",208,["واجد","واجد","سمارتك","سمارتك","الرابحة2","الرابحة","الرابحة"],["","","d","d","d","d","d"]],[2,9,"1",209,["واجد","واجد","سمارتك","سمارتك","الرابحة2","الرابحة","الرابحة"],["","","d","d","d","d","d"]],[2,9,"1",210,["واجد","واجد","سمارتك","سمارتك","الرابحة2","الرابحة","الرابحة"],["","","d","d","d","d","d"]],[2,9,"2",211,["واجد","واجد","سمارتك","سمارتك","الرابحة2","الرابحة","الرابحة"],["","","d","d","d","d","d"]],[2,9,"2",212,["واجد","واجد","سمارتك","سمارتك","الرابحة2","الرابحة","الرابحة"],["","","d","d","d","d","d"]],[2,9,"1",213,["واجد","واجد","سمارتك","سمارتك","وائل","الرابحة","العبود2"],["","","d","d","s","d","d"]],[2,9,"1",214,["واجد","واجد","سمارتك","سمارتك","وائل","الرابحة","وائل"],["d","d","d","d","s","d","d"]],[2,9,"1",215,["واجد","واجد","سمارتك","سمارتك","وائل","العبود","وائل"],["d","d","d","d","s","d","d"]],[2,9,"1",216,["واجد","واجد","سمارتك","سمارتك","وائل","العبود","وائل"],["d","d","d","d","s","d","d"]],[2,9,"1",217,["واجد","واجد","سمارتك","سمارتك","وائل","العبود","وائل"],["d","d","d","d","s","d","d"]],[2,9,"2",218,["واجد","واجد","سمارتك","سمارتك","وائل","العبود","وائل"],["d","d","d","d","s","d","d"]],[2,9,"2",219,["ابداع الجوده","ابداع الجوده","الرابحة","الرابحة","وائل","الرابحة","وائل"],["","","d","d","d","d","d"]],[2,9,"2",220,["ابداع الجوده","ابداع الجوده","الرابحة","الرابحة","وائل","الرابحة","وائل"],["","","d","d","d","d","d"]],[2,9,"1",221,["ابداع الجوده","ابداع الجوده","الرابحة","الرابحة","وائل","واجد","وائل"],["","","d","d","d","d","d"]],[2,9,"1",222,["ابداع الجوده","ابداع الجوده","الرابحة","الرابحة","وائل","واجد","وائل"],["","","d","d","d","d","d"]],[2,9,"1",223,["ابداع الجوده","ابداع الجوده","الرابحة","الرابحة","وائل","واجد","وائل"],["","","d","d","d","d","d"]],[2,9,"1",224,["ابداع الجوده","ابداع الجوده","الرابحة","الرابحة","وائل","واجد","وائل"],["","","d","d","d","d","d"]],[2,9,"1",225,["ابداع الجوده","ابداع الجوده","الرابحة","الرابحة","وائل","واجد","وائل"],["","","d","d","d","d","d"]],[2,9,"2",226,["ابداع الجوده","ابداع الجوده","الرابحة","الرابحة","وائل","واجد","وائل"],["","","d","d","d","d","d"]],[2,9,"2",227,["ابداع الجوده","ابداع الجوده","الرابحة","الرابحة","وائل","الرابحة","وائل"],["","","d","d","d","d","d"]],[2,9,"1",228,["ابداع الجوده","ابداع الجوده","الرابحة","الرابحة","وائل","الرابحة","وائل"],["","","d","d","d","d","d"]],[2,9,"1",229,["ابداع الجوده","ابداع الجوده","الرابحة","الرابحة","وائل","الرابحة","وائل"],["","","d","d","s","d","d"]],[2,9,"2",230,["ابداع الجوده","ابداع الجوده","الرابحة","الرابحة","وائل","الرابحة","وائل"],["","","d","d","s","d","d"]],[2,9,"2",231,["ابداع الجوده","ابداع الجوده","الرابحة","الرابحة","وائل","الرابحة","وائل"],["","","d","d","s","d","d"]],[2,9,"1",232,["ابداع الجوده","ابداع الجوده","الرابحة","الرابحة","وائل","الرابحة","وائل"],["","","d","d","s","d","d"]],[2,9,"1",233,["ابداع الجوده","ابداع الجوده","الرابحة","الرابحة","سمارتك","الرابحة","وائل"],["","","d","d","d","d","d"]],[2,9,"1",234,["ابداع الجوده","ابداع الجوده","الرابحة","الرابحة","سمارتك","الرابحة","وائل"],["","","d","d","d","d","d"]],[2,9,"1",235,["ابداع الجوده","ابداع الجوده","الرابحة","الرابحة","سمارتك","الرابحة","وائل"],["","","d","d","d","d","d"]],[2,9,"1",236,["ابداع الجوده","ابداع الجوده","الرابحة","الرابحة","سمارتك","الرابحة","وائل"],["","","d","d","d","d","d"]],[2,9,"2",237,["ابداع الجوده","ابداع الجوده","الرابحة","الرابحة","سمارتك","الرابحة","وائل"],["","","d","d","d","d","d"]],[2,9,"2",238,["ابداع الجوده","ابداع الجوده","الرابحة","الرابحة","سمارتك","الرابحة","وائل"],["","","d","d","d","d","d"]],[2,10,"2",239,["وائل","وائل","وائل","وائل","ابداع الجوده","وائل","سمارتك"],["","","d","d","","d","d"]],[2,10,"1",240,["وائل","وائل","وائل","وائل","ابداع الجوده","وائل","سمارتك"],["","","d","d","","d","d"]],[2,10,"1",241,["وائل","وائل","وائل","وائل","ابداع الجوده","وائل","سمارتك"],["","","d","d","","d","d"]],[2,10,"1",242,["وائل","وائل","وائل","وائل","ابداع الجوده","وائل","سمارتك"],["","","d","d","","d","d"]],[2,10,"2",243,["وائل","وائل","وائل","وائل","ابداع الجوده","وائل","سمارتك"],["","","d","d","","d","d"]],[2,10,"2",244,["وائل","وائل","وائل","وائل","ابداع الجوده","وائل","سمارتك"],["","","d","d","","d","d"]],[2,10,"1",245,["وائل","وائل","وائل","وائل","ابداع الجوده","وائل","سمارتك"],["","","d","d","","d","d"]],[2,10,"1",246,["وائل","وائل","وائل","وائل","ابداع الجوده","وائل","سمارتك"],["","","d","d","","d","d"]],[2,10,"1",247,["وائل","وائل","وائل","وائل","ابداع الجوده","وائل","سمارتك"],["","","d","d","","d","d"]],[2,10,"2",248,["وائل","وائل","وائل","وائل","ابداع الجوده","وائل","سمارتك"],["","","d","d","","d","d"]],[2,10,"2",249,["وائل","وائل","وائل","وائل","ابداع الجوده","وائل","سمارتك"],["","","d","d","","d","d"]],[2,10,"1",250,["وائل","وائل","وائل","وائل","ابداع الجوده","وائل","سمارتك"],["","","d","d","","d","d"]],[2,10,"1",251,["وائل","وائل","وائل","وائل","ابداع الجوده","وائل","سمارتك"],["","","d","d","","d","d"]],[2,10,"1",252,["وائل","وائل","وائل","وائل","ابداع الجوده","وائل","سمارتك"],["","","d","d","","d","d"]],[2,10,"2",253,["وائل","وائل","وائل","وائل","ابداع الجوده","وائل","سمارتك"],["","","d","d","","d","d"]],[2,10,"2",254,["وائل","وائل","وائل","وائل","ابداع الجوده","وائل","سمارتك"],["","","d","d","","d","d"]],[2,10,"1",255,["وائل","وائل","وائل","وائل","ابداع الجوده","وائل","سمارتك"],["","","d","d","","d","d"]],[2,10,"1",256,["وائل","وائل","وائل","وائل","ابداع الجوده","وائل","سمارتك"],["","","d","d","","d","d"]],[2,10,"1",257,["وائل","وائل","وائل","وائل","ابداع الجوده","وائل","سمارتك"],["","","d","d","","d","d"]],[2,10,"2",258,["وائل","وائل","وائل","وائل","ابداع الجوده","وائل","سمارتك"],["","","d","d","","d","d"]],[2,10,"1",259,["سمارتك2","سمارتك2","واجد","واجد","ابداع الجوده","واجد","سمارتك"],["","","d","d","","d","d"]],[2,10,"1",260,["سمارتك2","سمارتك2","واجد","واجد","ابداع الجوده","واجد","سمارتك"],["","","d","d","","d","d"]],[2,10,"1",261,["سمارتك2","سمارتك2","واجد","واجد","ابداع الجوده","واجد","سمارتك"],["","","d","d","","d","d"]],[2,10,"2",262,["سمارتك2","سمارتك2","واجد","واجد","ابداع الجوده","واجد","سمارتك"],["","","d","d","","d","d"]],[2,10,"2",263,["سمارتك2","سمارتك2","واجد","واجد","ابداع الجوده","واجد","العبود2"],["","","d","d","","d",""]],[2,10,"1",264,["سمارتك2","سمارتك2","واجد","واجد","ابداع الجوده","واجد","العبود2"],["","","d","d","","d",""]],[2,10,"1",265,["سمارتك2","سمارتك2","واجد","واجد","ابداع الجوده","واجد","العبود2"],["","","d","d","","d",""]],[2,10,"1",266,["سمارتك2","سمارتك2","واجد","واجد","ابداع الجوده","واجد","العبود2"],["","","d","d","","d",""]],[2,10,"2",267,["سمارتك2","سمارتك2","واجد","واجد","ابداع الجوده","واجد","العبود2"],["","","d","d","","d",""]],[2,10,"2",268,["سمارتك2","سمارتك2","واجد","واجد","ابداع الجوده","واجد","العبود2"],["","","d","d","","d",""]],[2,10,"1",269,["سمارتك2","سمارتك2","واجد","واجد","ابداع الجوده","واجد","العبود2"],["","","d","d","","d",""]],[2,10,"1",270,["سمارتك2","سمارتك2","واجد","واجد","ابداع الجوده","واجد","العبود2"],["","","d","d","","d",""]],[2,10,"1",271,["سمارتك2","سمارتك2","واجد","واجد","ابداع الجوده","واجد","العبود2"],["","","d","d","","d",""]],[2,10,"2",272,["سمارتك2","سمارتك2","واجد","واجد","ابداع الجوده","واجد","العبود2"],["","","d","d","","d",""]],[2,10,"2",273,["سمارتك2","سمارتك2","واجد","واجد","ابداع الجوده","واجد","العبود2"],["","","d","d","","d",""]],[2,10,"1",274,["سمارتك2","سمارتك2","واجد","واجد","ابداع الجوده","واجد","العبود2"],["","","d","d","","d",""]],[2,10,"1",275,["سمارتك2","سمارتك2","واجد","واجد","ابداع الجوده","واجد","العبود2"],["","","d","d","","d",""]],[2,10,"1",276,["سمارتك2","سمارتك2","واجد","واجد","ابداع الجوده","واجد","العبود2"],["","","d","d","","d",""]],[2,10,"2",277,["سمارتك2","سمارتك2","واجد","واجد","ابداع الجوده","واجد","العبود2"],["","","d","d","","d",""]],[2,11,"2",278,["سمارتك2","سمارتك2","ابداع الجوده","ابداع الجوده","سمارتك2","ابداع الجوده","وائل"],["","","","","","","d"]],[2,11,"1",279,["سمارتك2","سمارتك2","ابداع الجوده","ابداع الجوده","سمارتك2","ابداع الجوده","وائل"],["","","","","","","d"]],[2,11,"1",280,["سمارتك2","سمارتك2","ابداع الجوده","ابداع الجوده","سمارتك2","ابداع الجوده","وائل"],["","","","","","","d"]],[2,11,"1",281,["سمارتك2","سمارتك2","ابداع الجوده","ابداع الجوده","سمارتك2","ابداع الجوده","وائل"],["","","","","","","d"]],[2,11,"1",282,["سمارتك2","سمارتك2","ابداع الجوده","ابداع الجوده","سمارتك2","ابداع الجوده","وائل"],["","","","","","","d"]],[2,11,"1",283,["سمارتك2","سمارتك2","ابداع الجوده","ابداع الجوده","سمارتك2","ابداع الجوده","وائل"],["","","","","","","d"]],[2,11,"2",284,["سمارتك2","سمارتك2","ابداع الجوده","ابداع الجوده","سمارتك2","ابداع الجوده","وائل"],["","","","","","","d"]],[2,11,"2",285,["سمارتك2","سمارتك2","ابداع الجوده","ابداع الجوده","سمارتك2","ابداع الجوده","وائل"],["","","","","","","d"]],[2,11,"1",286,["سمارتك2","سمارتك2","ابداع الجوده","ابداع الجوده","سمارتك2","ابداع الجوده","وائل"],["","","","","","","d"]],[2,11,"1",287,["سمارتك2","سمارتك2","ابداع الجوده","ابداع الجوده","سمارتك2","ابداع الجوده","وائل"],["","","","","","","d"]],[2,11,"2",288,["سمارتك2","سمارتك2","ابداع الجوده","ابداع الجوده","سمارتك2","ابداع الجوده","وائل"],["","","","","","","d"]],[2,11,"2",289,["سمارتك2","سمارتك2","ابداع الجوده","ابداع الجوده","سمارتك2","ابداع الجوده","وائل"],["","","","","","","d"]],[2,11,"1",290,["سمارتك2","سمارتك2","ابداع الجوده","ابداع الجوده","سمارتك2","ابداع الجوده","وائل"],["","","","","","","d"]],[2,11,"1",291,["سمارتك2","سمارتك2","ابداع الجوده","ابداع الجوده","سمارتك2","ابداع الجوده","وائل"],["","","","","","","d"]],[2,11,"1",292,["سمارتك2","سمارتك2","ابداع الجوده","ابداع الجوده","سمارتك2","ابداع الجوده","وائل"],["","","","","","","d"]],[2,11,"1",293,["سمارتك2","سمارتك2","ابداع الجوده","ابداع الجوده","سمارتك2","ابداع الجوده","وائل"],["","","","","","","d"]],[2,11,"1",294,["سمارتك2","سمارتك2","ابداع الجوده","ابداع الجوده","سمارتك2","ابداع الجوده","وائل"],["","","","","","","d"]],[2,11,"2",295,["سمارتك2","سمارتك2","ابداع الجوده","ابداع الجوده","سمارتك2","ابداع الجوده","وائل"],["","","","","","","d"]],[2,11,"2",296,["سمارتك2","سمارتك2","ابداع الجوده","ابداع الجوده","سمارتك2","ابداع الجوده","وائل"],["","","","","","","d"]],[2,11,"2",297,["وائل","وائل","وائل","وائل","وائل","وائل","واجد"],["","","d","d","s","d","d"]],[2,11,"2",298,["وائل","وائل","وائل","وائل","وائل","وائل","واجد"],["","","d","d","","d","d"]],[2,11,"1",299,["وائل","وائل","وائل","وائل","وائل","وائل","واجد"],["","","d","d","s","d","d"]],[2,11,"1",300,["وائل","وائل","وائل","وائل","وائل","وائل","واجد"],["","","d","d","s","d","d"]],[2,11,"1",301,["وائل","وائل","وائل","وائل","وائل","وائل","واجد"],["","","d","d","s","d","d"]],[2,11,"1",302,["وائل","وائل","وائل","وائل","وائل","وائل","واجد"],["","","d","d","s","d","d"]],[2,11,"1",303,["وائل","وائل","وائل","وائل","وائل","وائل","واجد"],["","","d","d","s","d","d"]],[2,11,"2",304,["وائل","وائل","وائل","وائل","وائل","وائل","واجد"],["","","d","d","","d","d"]],[2,11,"2",305,["وائل","وائل","واجد","واجد","وائل","وائل","واجد"],["","","d","d","s","d","d"]],[2,11,"1",306,["وائل","وائل","واجد","واجد","وائل","سمارتك","واجد"],["","","d","d","s","d","d"]],[2,11,"1",307,["وائل","وائل","واجد","واجد","وائل","سمارتك","واجد"],["d","d","d","d","s","d","d"]],[2,11,"2",308,["وائل","وائل","واجد","واجد","وائل","سمارتك","واجد"],["d","d","d","d","","d","d"]],[2,11,"2",309,["وائل","وائل","واجد","واجد","وائل","سمارتك","واجد"],["d","d","d","d","s","d","d"]],[2,11,"1",310,["وائل","وائل","واجد","واجد","وائل","سمارتك","واجد"],["d","d","d","d","","d","d"]],[2,11,"1",311,["وائل","وائل","واجد","واجد","وائل","سمارتك","واجد"],["d","d","d","d","","d","d"]],[2,11,"1",312,["وائل","وائل","واجد","واجد","وائل","سمارتك","واجد"],["d","d","d","d","s","d","d"]],[2,11,"1",313,["وائل","وائل","واجد","واجد","وائل","سمارتك","واجد"],["d","d","d","d","s","d","d"]],[2,11,"1",314,["وائل","وائل","واجد","واجد","وائل","سمارتك","واجد"],["d","d","d","d","s","d","d"]],[2,11,"2",315,["وائل","وائل","واجد","واجد","وائل","سمارتك","واجد"],["d","d","d","d","","d","d"]],[2,11,"2",316,["وائل","وائل","واجد","واجد","وائل","سمارتك","واجد"],["d","d","d","d","s","d","d"]]]}</script>
+<script id="appJs">
+const SRC_HTML='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+document.documentElement.classList.remove('nojs');{const _s=document.getElementById('staticAll');if(_s)_s.remove();}
+const PAGE=JSON.parse(document.getElementById('dataJson').textContent);
+const RAW = PAGE.rows;
+if(PAGE.meta&&PAGE.meta.updated)document.getElementById('updAt').textContent='آخر تحديث للبيانات: '+PAGE.meta.updated+'.';
+const ROWS = RAW.map(r=>({ph:r[0],bl:r[1],md:r[2],v:r[3],c:r[4],s:r[5]}));
+const ITEMS = ['باب رئيسي','باب جانبي','سور (حلق)','سور (ضلفة)','درابزين','لوفر','سلم بحاري'];
+const $ = id => document.getElementById(id);
+const base = n => n;
+const pct = (a,b) => b ? Math.round(a/b*100) : 0;
+let phase = 'all', selC = null;
+
+const cur = () => phase==='all' ? ROWS : ROWS.filter(r=>String(r.ph)===phase);
+
+function itemStats(rows){
+  return ITEMS.map((_,i)=>{
+    let a=0,d=0,s=0; const un=[];
+    rows.forEach(r=>{
+      if(!r.c[i]) un.push(r);
+      else { a++; if(r.s[i]==='d') d++; else if(r.s[i]==='s') s++; }
+    });
+    return {a,d,s,p:a-d-s,un};
+  });
+}
+function contractors(rows){
+  const m={};
+  rows.forEach(r=>r.c.forEach((c,i)=>{
+    if(!c) return;
+    const b=base(c);
+    const o = m[b] || (m[b]={name:b,villas:new Set(),variants:{},items:ITEMS.map(()=>({a:0,d:0,s:0,list:[]}))});
+    o.villas.add(r.v);
+    o.variants[c]=(o.variants[c]||0)+1;
+    const it=o.items[i]; it.a++;
+    if(r.s[i]==='d') it.d++; else if(r.s[i]==='s') it.s++;
+    it.list.push({r:r,st:r.s[i]});
+  }));
+  return Object.values(m).map(o=>{
+    o.a=o.items.reduce((x,y)=>x+y.a,0);
+    o.d=o.items.reduce((x,y)=>x+y.d,0);
+    o.s=o.items.reduce((x,y)=>x+y.s,0);
+    return o;
+  }).sort((x,y)=>y.a-x.a);
+}
+function bar(d,s,p,u,tot,cls){
+  const w=v=>(tot?v/tot*100:0).toFixed(2)+'%';
+  return '<div class="'+cls+'" role="img" aria-label="منفذ '+d+' - موردة '+s+' - لم يبدأ '+p+' - غير مسكّن '+u+'">'
+   +'<i class="c-done" style="width:'+w(d)+'"></i><i class="c-sup" style="width:'+w(s)+'"></i>'
+   +'<i class="c-pend" style="width:'+w(p)+'"></i><i class="c-un" style="width:'+w(u)+'"></i></div>';
+}
+function legend(){
+  return '<span style="--k:var(--done)">منفذ (✓)</span><span style="--k:var(--sup)">تم التوريد - لم يُركّب</span>'
+   +'<span style="--k:var(--pend)">مسكّن - لم يبدأ</span><span style="--k:var(--un)">غير مسكّن</span>';
+}
+function byBlock(list){
+  const g={};
+  list.forEach(x=>{ (g[x.r.bl]=g[x.r.bl]||[]).push(x); });
+  return Object.keys(g).map(Number).sort((a,b)=>a-b).map(b=>{
+    const arr=g[b].sort((x,y)=>x.r.v-y.r.v);
+    return '<div class="blk"><h4>بلوك '+b+' ('+arr.length+')</h4><div class="chips">'
+      + arr.map(x=>'<span class="chip '+(x.cls||'')+'" title="فيلا '+x.r.v+' • بلوك '+x.r.bl+' • نموذج '+x.r.md+'">'+x.r.v+'</span>').join('')
+      + '</div></div>';
+  }).join('');
+}
+function vlist(arr){ return arr.map(x=>x.r.v).sort((a,b)=>a-b).join('، '); }
+
+function renderKpi(rows, st){
+  const slots=rows.length*ITEMS.length;
+  const A=st.reduce((x,y)=>x+y.a,0), D=st.reduce((x,y)=>x+y.d,0), S=st.reduce((x,y)=>x+y.s,0);
+  const U=slots-A, P=A-D-S;
+  $('ledger').innerHTML =
+   '<div><div class="lab">نسبة الإنجاز من إجمالي خانات العمل</div><div class="val big">'+pct(D,slots)+'%</div>'
+   + bar(D,S,P,U,slots,'track')
+   + '<div class="lab" style="margin-top:8px">'+D+' منفذة من '+slots+' خانة، ونسبة التنفيذ من المسكّن فقط '+pct(D,A)+'%</div></div>'
+   + '<div><div class="lab">إجمالي الفلل</div><div class="val">'+rows.length+'<small>فيلا</small></div></div>'
+   + '<div><div class="lab">بنود منفذة</div><div class="val done-n">'+D+'</div></div>'
+   + '<div><div class="lab">مسكّنة ولم تُنفّذ</div><div class="val">'+(A-D)+'<small>منها '+S+' موردة</small></div></div>'
+   + '<div><div class="lab">غير مسكّنة</div><div class="val un-n">'+U+'</div></div>';
+  $('legendMain').innerHTML=legend();
+}
+function renderItems(rows, st){
+  let h='<thead><tr><th>البند</th><th>مسكّن</th><th>منفذ</th><th>موردة</th><th>متبقي للتنفيذ</th><th>نسبة التنفيذ من المسكّن</th><th>غير مسكّن</th><th style="min-width:200px">التوزيع على '+rows.length+' فيلا</th></tr></thead><tbody>';
+  ITEMS.forEach((n,i)=>{
+    const s=st[i];
+    h+='<tr><td>'+n+'</td><td class="num">'+s.a+'</td><td class="num done-n">'+s.d+'</td><td class="num sup-n">'+s.s+'</td>'
+      +'<td class="num">'+(s.a-s.d)+'</td><td class="num">'+pct(s.d,s.a)+'%</td><td class="num un-n">'+s.un.length+'</td>'
+      +'<td>'+bar(s.d,s.s,s.p,s.un.length,rows.length,'mini')+'</td></tr>';
+  });
+  $('itemsT').innerHTML=h+'</tbody>';
+}
+function renderMatrix(cons){
+  let h='<thead><tr><th>المقاول</th><th>عدد الفلل</th>'+ITEMS.map(n=>'<th>'+n+'</th>').join('')+'<th>الإجمالي</th></tr></thead><tbody>';
+  cons.forEach(c=>{
+    h+='<tr class="pick'+(c.name===selC?' sel':'')+'" data-c="'+c.name+'" tabindex="0" role="button"><td>'+c.name+'</td><td class="num">'+c.villas.size+'</td>';
+    c.items.forEach(it=>{
+      h+= it.a ? '<td><span class="cell" style="--p:'+(it.d/it.a).toFixed(2)+'"><b>'+it.d+'</b>/'+it.a+'</span></td>' : '<td><span class="cell none">—</span></td>';
+    });
+    h+='<td><span class="cell" style="--p:'+(c.a?(c.d/c.a).toFixed(2):0)+'"><b>'+c.d+'</b>/'+c.a+'<small>'+pct(c.d,c.a)+'%</small></span></td></tr>';
+  });
+  $('matrix').innerHTML=h+'</tbody>';
+}
+function renderTabs(cons){
+  $('ctabs').innerHTML=cons.map(c=>'<button type="button" data-c="'+c.name+'" aria-pressed="'+(c.name===selC)+'">'+c.name+'<small>('+c.villas.size+' فيلا)</small></button>').join('');
+}
+function renderDetail(cons){
+  const c=cons.find(x=>x.name===selC);
+  if(!c){ $('cdetail').innerHTML='<div class="empty">لا توجد بيانات.</div>'; return; }
+  const vars=Object.keys(c.variants).map(k=>k+': '+c.variants[k]).join(' • ');
+  let h='<div class="chead"><h3>'+c.name+'</h3>'
+   +'<span>متخصص له <b>'+c.villas.size+'</b> فيلا</span>'
+   +'<span>مسكّن <b>'+c.a+'</b> بند</span>'
+   +'<span>منفذ <b class="done-n">'+c.d+'</b></span>'
+   +'<span>متبقي <b>'+(c.a-c.d)+'</b></span>'
+   +'<span>الإنجاز <b>'+pct(c.d,c.a)+'%</b></span>'
+   +(Object.keys(c.variants).length>1?'<span>التفصيل بالمسمى: '+vars+'</span>':'')+'</div>';
+  h+='<div class="scroll"><table><thead><tr><th>البند</th><th>عدد الفلل المسكّنة</th><th>منفذ</th><th>موردة</th><th>متبقي</th><th>النسبة</th><th style="min-width:180px">الحالة</th></tr></thead><tbody>';
+  c.items.forEach((it,i)=>{
+    if(!it.a){ h+='<tr><td>'+ITEMS[i]+'</td><td colspan="6" style="color:var(--muted);text-align:center">غير مسكّن لهذا المقاول</td></tr>'; return; }
+    h+='<tr><td>'+ITEMS[i]+'</td><td class="num">'+it.a+'</td><td class="num done-n">'+it.d+'</td><td class="num sup-n">'+it.s+'</td>'
+      +'<td class="num">'+(it.a-it.d)+'</td><td class="num">'+pct(it.d,it.a)+'%</td><td>'+bar(it.d,it.s,it.a-it.d-it.s,0,it.a,'mini')+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  c.items.forEach((it,i)=>{
+    if(!it.a) return;
+    const rem=it.list.filter(x=>x.st!=='d').map(x=>({r:x.r,cls:x.st==='s'?'s':''}));
+    const dn=it.list.filter(x=>x.st==='d').map(x=>({r:x.r,cls:'d'}));
+    h+='<details><summary><span class="t">'+ITEMS[i]+'</span><span class="m">المتبقي: <b>'+rem.length+'</b> فيلا • المنفذ: '+dn.length+' فيلا</span></summary><div class="dbody">';
+    h+='<div class="sub2" style="display:flex;align-items:center">الفلل المتبقية ('+rem.length+')'
+       +(rem.length?'<button type="button" class="copy" data-copy="'+vlist(rem)+'">نسخ الأرقام</button>':'')+'</div>';
+    h+= rem.length ? byBlock(rem)+'<div class="lab" style="margin-top:8px">المظلل بالأصفر = موردة وفي انتظار التركيب</div>' : '<div class="empty" style="padding:6px 0">لا يوجد متبقي، البند مكتمل لهذا المقاول.</div>';
+    h+='<div class="sub2">الفلل المنفذة ('+dn.length+')</div>'+(dn.length?byBlock(dn):'<div class="lab">لم يُنفذ شيء بعد.</div>');
+    h+='</div></details>';
+  });
+  $('cdetail').innerHTML=h;
+}
+function renderUn(st){
+  const order=ITEMS.map((n,i)=>({n:n,i:i,k:st[i].un.length})).sort((a,b)=>b.k-a.k);
+  let h='';
+  order.forEach(o=>{
+    const list=st[o.i].un.map(r=>({r:r,cls:'u'}));
+    h+='<details'+(o.k>0&&h===''?' open':'')+'><summary><span class="t">'+o.n+'</span>'
+      +'<span class="m"><b class="'+(o.k?'un-n':'done-n')+'">'+o.k+'</b> فيلا غير مسكّنة'+(o.k?'':' • كل الفلل مسكّنة')+'</span></summary>';
+    h+='<div class="dbody">'+(o.k?'<div style="display:flex"><button type="button" class="copy" data-copy="'+vlist(list)+'">نسخ الأرقام</button></div>'+byBlock(list):'<div class="empty" style="padding:6px 0">تم تسكين هذا البند على كل الفلل.</div>')+'</div></details>';
+  });
+  $('unalloc').innerHTML=h;
+}
+function renderBlocks(rows){
+  const g={};
+  rows.forEach(r=>{(g[r.bl]=g[r.bl]||[]).push(r);});
+  let h='<thead><tr><th>البلوك</th><th>المرحلة</th><th>عدد الفلل</th>'+ITEMS.map(n=>'<th>'+n+'</th>').join('')+'</tr></thead><tbody>';
+  Object.keys(g).map(Number).sort((a,b)=>a-b).forEach(b=>{
+    const arr=g[b];
+    h+='<tr><td>بلوك '+b+'</td><td>'+arr[0].ph+'</td><td class="num">'+arr.length+'</td>';
+    ITEMS.forEach((_,i)=>{
+      const d=arr.filter(r=>r.s[i]==='d').length, u=arr.filter(r=>!r.c[i]).length;
+      h+='<td><span class="cell" style="--p:'+(d/arr.length).toFixed(2)+'"><b>'+d+'</b>/'+arr.length+(u?'<small class="un-n" title="غير مسكّنة">'+u+' بدون مقاول</small>':'')+'</span></td>';
+    });
+    h+='</tr>';
+  });
+  $('blocks').innerHTML=h+'</tbody>';
+}
+function renderLookup(){
+  const v=parseInt($('vin').value,10);
+  const box=$('lookup');
+  if(!v){ box.innerHTML='<span class="empty" style="padding:0">اكتب رقم فيلا من 1 إلى 316.</span>'; return; }
+  const r=ROWS.find(x=>x.v===v);
+  if(!r){ box.innerHTML='<span class="empty" style="padding:0">لا توجد فيلا بهذا الرقم. الأرقام من 1 إلى 316.</span>'; return; }
+  let h='<div><b style="font-size:18px">فيلا '+r.v+'</b> <span style="color:var(--muted)">• المرحلة '+r.ph+' • بلوك '+r.bl+' • نموذج '+r.md+'</span></div><div class="row">';
+  ITEMS.forEach((n,i)=>{
+    let st;
+    if(!r.c[i]) st='<span class="st u">غير مسكّن</span>';
+    else if(r.s[i]==='d') st='<span class="st d">تم التركيب</span>';
+    else if(r.s[i]==='s') st='<span class="st s">تم التوريد</span>';
+    else st='<span class="st p">لم يبدأ</span>';
+    h+='<div class="it'+(r.c[i]?'':' no')+'"><b>'+n+'</b>'+(r.c[i]||'—')+'<br>'+st+'</div>';
+  });
+  box.innerHTML=h+'</div>';
+}
+function render(){
+  const rows=cur(), st=itemStats(rows), cons=contractors(rows);
+  if(!cons.find(c=>c.name===selC)) selC=cons.length?cons[0].name:null;
+  renderKpi(rows,st); renderItems(rows,st); renderMatrix(cons); renderTabs(cons); renderDetail(cons); renderUn(st); renderBlocks(rows);
+}
+function pickC(name){
+  selC=name;
+  const cons=contractors(cur());
+  renderMatrix(cons); renderTabs(cons); renderDetail(cons);
+}
+document.addEventListener('click',e=>{
+  const ph=e.target.closest('[data-ph]');
+  if(ph){ phase=ph.getAttribute('data-ph'); document.querySelectorAll('#phaseSeg button').forEach(b=>b.setAttribute('aria-pressed',b===ph)); render(); return; }
+  const cp=e.target.closest('[data-copy]');
+  if(cp){
+    const txt=cp.getAttribute('data-copy');
+    const done=()=>{const o=cp.textContent;cp.textContent='تم النسخ';setTimeout(()=>cp.textContent=o,1400);};
+    try{ navigator.clipboard.writeText(txt).then(done,()=>{}); }catch(_){
+      try{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();done();}catch(__){}
+    }
+    return;
+  }
+  const c=e.target.closest('[data-c]');
+  if(c){ pickC(c.getAttribute('data-c')); if(c.tagName==='TR'){ $('ctabs').scrollIntoView({behavior:'smooth',block:'start'}); } }
+});
+document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('tr.pick')){ e.preventDefault(); pickC(e.target.getAttribute('data-c')); }
+});
+$('vin').addEventListener('input',()=>{ renderLookup(); if($('vin').value) $('s-look').scrollIntoView({behavior:'smooth',block:'start'}); });
+
+const XLSX_B64="";
+const SYM={d:'✓',s:'◐',p:'○',u:'✕'};
+const STN={d:'تم التركيب',s:'تم التوريد',p:'لم يبدأ',u:'غير مسكّن'};
+const sk=(r,i)=>!r.c[i]?'u':(r.s[i]==='d'?'d':(r.s[i]==='s'?'s':'p'));
+function fillFilters(){
+  const cs=[...new Set(ROWS.flatMap(r=>r.c.filter(Boolean)))].sort((a,b)=>a.localeCompare(b,'ar'));
+  $('fC').innerHTML='<option value="">كل المقاولين</option>'+cs.map(c=>'<option>'+c+'</option>').join('');
+  const bs=[...new Set(ROWS.map(r=>r.bl))].sort((a,b)=>a-b);
+  $('fB').innerHTML='<option value="">كل البلوكات</option>'+bs.map(b=>'<option value="'+b+'">بلوك '+b+'</option>').join('');
+}
+function allRows(){
+  const c=$('fC').value,b=$('fB').value,s=$('fS').value;
+  return cur().filter(r=>{
+    if(c&&!r.c.some(x=>x===c))return false;
+    if(b&&String(r.bl)!==b)return false;
+    const ks=ITEMS.map((_,i)=>sk(r,i));
+    if(s==='un'&&!ks.includes('u'))return false;
+    if(s==='rem'&&!ks.some(k=>k==='p'||k==='s'))return false;
+    if(s==='done'&&!ks.every(k=>k==='d'))return false;
+    return true;});
+}
+function renderAll(){
+  const rows=allRows(),c=$('fC').value;
+  let h='<thead><tr><th>فيلا</th><th>مرحلة</th><th>بلوك</th><th>نموذج</th>'+ITEMS.map(n=>'<th>'+n+'</th>').join('')+'</tr></thead><tbody>';
+  rows.forEach(r=>{h+='<tr><td>'+r.v+'</td><td>'+r.ph+'</td><td>'+r.bl+'</td><td>'+r.md+'</td>';
+    ITEMS.forEach((_,i)=>{const k=sk(r,i);const hit=c&&r.c[i]===c;
+      h+='<td'+(hit?' style="background:color-mix(in srgb,var(--accent) 14%,var(--surface))"':'')+'><span class="sc '+k+'" title="'+STN[k]+'">'+SYM[k]+'</span> <small>'+(r.c[i]||'')+'</small></td>';});
+    h+='</tr>';});
+  $('allT').innerHTML=h+'</tbody>';
+  $('allCnt').textContent=rows.length+' فيلا';
+}
+function tableRows(){
+  const head=['المرحلة','البلوك','النموذج','الفيلا'];ITEMS.forEach(n=>{head.push(n+' - المقاول');head.push(n+' - الحالة');});
+  const out=[head];
+  allRows().forEach(r=>{const row=[r.ph,r.bl,r.md,r.v];ITEMS.forEach((_,i)=>{row.push(r.c[i]||'');row.push(STN[sk(r,i)]);});out.push(row);});
+  return out;
+}
+function flash(msg){$('allMsg').textContent=msg;clearTimeout(flash.t);flash.t=setTimeout(()=>$('allMsg').textContent='',3500);}
+function copyText(txt,okMsg){
+  const fb=()=>{try{const t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();flash(ok?okMsg:'تعذر النسخ تلقائيًا، حدد الجدول وانسخه يدويًا.');}catch(_){flash('تعذر النسخ تلقائيًا.');}};
+  try{navigator.clipboard.writeText(txt).then(()=>flash(okMsg),fb);}catch(_){fb();}
+}
+let DL=null;
+function dlErr(e){flash(e&&e.code==='declined'?'تم الإلغاء.':'تعذر التنزيل في هذا العرض، استخدم زر النسخ.');}
+$('bCopy').addEventListener('click',()=>copyText(tableRows().map(r=>r.join('\t')).join('\n'),'تم نسخ الجدول. الصقه في إكسل أو جوجل شيت.'));
+$('bCsv').addEventListener('click',()=>{if(!DL)return;
+  const csv='\ufeff'+tableRows().map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  DL.save({filename:'steel_villas.csv',data:csv}).then(()=>flash('تم الحفظ.'),dlErr);});
+$('bXlsx').addEventListener('click',()=>{if(!DL)return;
+  try{const bin=atob(XLSX_B64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+    DL.save({filename:'steel_dashboard.xlsx',data:new Blob([u8],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}).then(()=>flash('تم الحفظ.'),dlErr);}catch(e){dlErr(e);}});
+['fC','fB','fS'].forEach(id=>$(id).addEventListener('change',renderAll));
+fillFilters();renderAll();
+const _render=render;render=function(){_render();renderAll();};
+function blobSave(o){return new Promise(res=>{const b=(o.data instanceof Blob)?o.data:new Blob([o.data],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=o.filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);res();});}
+if(!(window.claude&&window.claude.use)){DL={save:blobSave};$('bCsv').hidden=false;if(XLSX_B64.length>100)$('bXlsx').hidden=false;}
+try{if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>{if(d){DL=d;$('bCsv').hidden=false;if(XLSX_B64.length>100)$('bXlsx').hidden=false;}},()=>{});}}catch(_){}
+/* ===== تحديث البيانات من ملف Excel (لصاحب الصفحة) ===== */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const colL=c=>{let s='';while(c>0){const m=(c-1)%26;s=String.fromCharCode(65+m)+s;c=(c-1-m)/26;}return s;};
+async function inflateRaw(u8){const s=new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return new Uint8Array(await new Response(s).arrayBuffer());}
+async function unzip(buf){
+  const dv=new DataView(buf),u8=new Uint8Array(buf);let e=-1;
+  for(let i=u8.length-22;i>=Math.max(0,u8.length-65557);i--){if(dv.getUint32(i,true)===0x06054b50){e=i;break;}}
+  if(e<0)throw new Error('الملف ليس بصيغة xlsx صحيحة');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const files={},dec=new TextDecoder('utf-8');
+  for(let k=0;k<n;k++){if(dv.getUint32(p,true)!==0x02014b50)break;
+    const method=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const name=dec.decode(u8.subarray(p+46,p+46+nl));const ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);
+    files[name]={method,data:u8.subarray(ds,ds+cs)};p+=46+nl+xl+cl;}
+  return files;}
+async function readEntry(files,name){const f=files[name];if(!f)return null;const d=f.method===0?f.data:await inflateRaw(f.data);return new TextDecoder('utf-8').decode(d);}
+async function readSheet(buf){
+  const files=await unzip(buf),P=new DOMParser();
+  const wbx=await readEntry(files,'xl/workbook.xml'),rels=await readEntry(files,'xl/_rels/workbook.xml.rels');
+  if(!wbx||!rels)throw new Error('ملف Excel غير مقروء');
+  const wd=P.parseFromString(wbx,'application/xml'),rd=P.parseFromString(rels,'application/xml'),rm={};
+  [...rd.getElementsByTagName('Relationship')].forEach(r=>{rm[r.getAttribute('Id')]=r.getAttribute('Target');});
+  const sheets=[...wd.getElementsByTagName('sheet')].map(s=>({name:s.getAttribute('name'),rid:s.getAttribute('r:id')||s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id')}));
+  const sh=sheets.find(s=>s.name==='متابعة التنفيذ');
+  if(!sh)throw new Error('لم أجد شيتاً باسم «متابعة التنفيذ» في الملف');
+  let tg=rm[sh.rid];tg=tg.startsWith('/')?tg.slice(1):'xl/'+tg;
+  const sst=await readEntry(files,'xl/sharedStrings.xml'),strs=[];
+  if(sst)[...P.parseFromString(sst,'application/xml').getElementsByTagName('si')].forEach(si=>{strs.push([...si.getElementsByTagName('t')].map(t=>t.textContent).join(''));});
+  const doc=P.parseFromString(await readEntry(files,tg),'application/xml'),cells={};
+  [...doc.getElementsByTagName('c')].forEach(c=>{const ref=c.getAttribute('r'),t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0];let val=null;
+    if(t==='inlineStr')val=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('');
+    else if(v){const tx=v.textContent;if(t==='s')val=strs[+tx];else if(t==='b')val=tx==='1';else if(t==='str'||t==='e')val=tx;else val=+tx;}
+    if(val!==null&&val!=='')cells[ref]=val;});
+  return cells;}
+function parseSteel(cells){
+  const g=(r,c)=>cells[colL(c)+r],cc=[5,7,9,11,13,16,18],sc=[6,8,10,12,15,17,19],RS=14;
+  if(!String(g(3,4)||'').includes('فيلا')||!String(g(3,5)||'').includes('المقاول')||!String(g(3,13)||'').includes('درابزين')||!String(g(3,14)||'').includes('توريد'))
+    throw new Error('هيكل الأعمدة مختلف عن الملف الحالي (يجب أن يكون الترتيب: المرحلة، البلوك، النموذج، رقم الفيلا، ثم المقاول وتم؟ لكل بند، والدرابزين له عمود توريد؟).');
+  const rows=[];
+  for(let r=4;r<=500;r++){const idv=parseInt(g(r,4),10);if(!idv)break;if(!(+g(r,1)>0&&+g(r,2)>0))break;
+    const cs=cc.map(c=>String(g(r,c)===undefined?'':g(r,c)).trim()),ss=sc.map((c,j)=>{const s=g(r,c);const sup=(j===4&&g(r,RS)==='✓');return s==='✓'?'d':((s==='توريد'||sup)?'s':'');});
+    rows.push([+g(r,1)||0,+g(r,2)||0,String(g(r,3)===undefined?'':g(r,3)),idv,cs,ss]);}
+  if(rows.length<300)throw new Error('عدد الفلل المقروء '+rows.length+' فقط (المتوقع 316). تأكد أن الملف هو ملف الحديد كاملاً.');
+  return rows;}
+let ART=null,pending=null;
+const um=(m,bad)=>{const e=$('updMsg');e.textContent=m;e.style.color=bad?'var(--un)':'var(--muted)';};
+function cnt(rows,i){return {un:rows.filter(r=>!r[4][i]).length,d:rows.filter(r=>r[5][i]==='d').length,s:rows.filter(r=>r[5][i]==='s').length};}
+function showSummary(rows,name){
+  const old=RAW,names=[...new Set(rows.flatMap(r=>r[4].filter(Boolean)))],oldN=[...new Set(old.flatMap(r=>r[4].filter(Boolean)))];
+  const chg=rows.filter(r=>{const o=old.find(x=>x[3]===r[3]);return !o||JSON.stringify(o[4])!==JSON.stringify(r[4])||JSON.stringify(o[5])!==JSON.stringify(r[5]);}).length;
+  let h='<table><thead><tr><th>البند</th><th>بدون مقاول (قبل ← بعد)</th><th>منفذ (قبل ← بعد)</th><th>موردة (قبل ← بعد)</th></tr></thead><tbody>';
+  ['باب رئيسي','باب جانبي','سور (حلق)','سور (ضلفة)','درابزين','لوفر','سلم بحاري'].forEach((n,i)=>{const a=cnt(old,i),b=cnt(rows,i);const f=(x,y)=>x===y?String(y):x+' ← <b>'+y+'</b>';
+    h+='<tr><td>'+n+'</td><td class="num">'+f(a.un,b.un)+'</td><td class="num">'+f(a.d,b.d)+'</td><td class="num">'+f(a.s,b.s)+'</td></tr>';});
+  h+='</tbody></table>';
+  const added=names.filter(x=>!oldN.includes(x)),gone=oldN.filter(x=>!names.includes(x));
+  h+='<div class="msg">الملف: <b>'+esc(name)+'</b> • عدد الفلل: <b>'+rows.length+'</b> • فلل تغيّرت: <b>'+chg+'</b> • مقاولون جدد: '+(added.length?esc(added.join('، ')):'لا يوجد')+' • مقاولون اختفوا: '+(gone.length?esc(gone.join('، ')):'لا يوجد')+'</div>';
+  $('updSum').innerHTML=h;
+  um(chg===0?'لا توجد أي تغييرات عن النسخة المنشورة.':'راجع الملخص ثم اضغط «نشر التحديث».',false);
+  $('bPub').hidden=chg===0;$('bCancel').hidden=false;$('bPub').disabled=false;
+}
+function resetUpd(){pending=null;$('fx').value='';$('updSum').innerHTML='';$('bPub').hidden=true;$('bCancel').hidden=true;}
+$('fx').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;um('جاري قراءة الملف...',false);$('updSum').innerHTML='';$('bPub').hidden=true;
+  try{const rows=parseSteel(await readSheet(await f.arrayBuffer()));pending={rows,name:f.name};showSummary(rows,f.name);}
+  catch(err){pending=null;um('تعذر قراءة الملف: '+(err&&err.message?err.message:err),true);$('bCancel').hidden=false;}});
+$('bCancel').addEventListener('click',()=>{resetUpd();um('',false);});
+$('bPub').addEventListener('click',async()=>{if(!pending||!ART)return;$('bPub').disabled=true;um('جاري النشر...',false);
+  const meta={updated:new Date().toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}),src:pending.name};
+  const json=JSON.stringify({meta,rows:pending.rows}).replace(/</g,'\\u003c');
+  const doc=new DOMParser().parseFromString(SRC_HTML,'text/html');
+  doc.querySelectorAll('script').forEach(s=>{if(s.id!=='dataJson'&&s.id!=='appJs')s.remove();});
+  doc.getElementById('dataJson').textContent=json;
+  const html='<!DOCTYPE html>\n'+doc.documentElement.outerHTML;
+  try{await ART.publish(html);um('تم النشر. الصفحة بتتحدث الآن لكل من معه اللينك.',false);}
+  catch(err){$('bPub').disabled=false;const c=err&&err.code;um(c==='conflict'?'اتنشرت نسخة أحدث في نفس الوقت. أعد المحاولة.':(c==='not_writer'||c==='not_granted'?'ليس لديك صلاحية النشر على هذه الصفحة.':'تعذر النشر: '+(err&&err.message?err.message:c)),true);}});
+try{if(window.claude&&window.claude.use){Promise.all([window.claude.use('user'),window.claude.use('artifact')]).then(([u,a])=>{if(u&&a&&typeof u.canEdit==='function'&&u.canEdit()){ART=a;$('s-upd').hidden=false;$('navUpd').hidden=false;}}).catch(()=>{});}}catch(_){}
+render();
+</script><script>(function(){function lab(){document.querySelectorAll('table').forEach(function(t){var hs=[].map.call(t.querySelectorAll('thead th'),function(h){return h.textContent.trim()});t.querySelectorAll('tbody tr').forEach(function(tr){[].forEach.call(tr.children,function(td,i){if(hs[i]&&!td.getAttribute('data-l'))td.setAttribute('data-l',hs[i])})})})}
+lab();new MutationObserver(lab).observe(document.body,{childList:true,subtree:true});})();</script></body></html>
